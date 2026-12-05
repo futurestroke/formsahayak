@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocPrep Studio — Free Private Browser Document &amp; Photo Tools</title>
+  <meta name="description" content="Resize photos, compress images to exact KB, convert images to PDF, and merge PDFs directly in your browser. Zero uploads, zero login walls, zero watermarks.">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+          </svg>
+        </span>
+        <span>DocPrep Studio</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        <span>Menu</span>
+      </button>
+
+      <nav id="primary-navigation" class="site-nav" data-nav-menu aria-label="Tool categories">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#image-tools">Image Tools</a></li>
+          <li><a class="nav-link" href="#pdf-tools">PDF Tools</a></li>
+          <li><a class="nav-link" href="#exam-tools">Exam Tools</a></li>
+          <li><a class="nav-link" href="#document-tools">Document Tools</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-content">
+        <p class="hero-eyebrow">100% Client-Side • Files Stay in Browser Memory</p>
+        <h1 id="hero-heading">Fast, private document &amp; photo preparation in your browser.</h1>
+        <p class="hero-lead">
+          Resize photos, compress images, prepare exam uploads, and assemble PDFs without uploading a single file to any server.
+        </p>
+        <ul class="trust-strip" aria-label="Platform guarantees">
+          <li class="trust-pill">Zero server uploads</li>
+          <li class="trust-pill">No login required</li>
+          <li class="trust-pill">No watermarks</li>
+          <li class="trust-pill">Free forever</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="controls-section" aria-label="Search and filter tools">
+      <div class="container">
+        <div class="controls-bar">
+          <div class="search-box">
+            <label class="sr-only" for="tool-search">Search tools</label>
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="tool-search"
+              class="search-input"
+              type="search"
+              placeholder="Search tools (e.g., KB, passport, PDF, compress, resize)..."
+              autocomplete="off"
+              data-search-input
+            >
+            <button
+              type="button"
+              class="search-clear"
+              aria-label="Clear search"
+              data-search-clear
+              hidden
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-pills" role="group" aria-label="Filter by category">
+              <button type="button" class="filter-pill is-active" data-filter-pill="all" aria-pressed="true">All Tools</button>
+              <button type="button" class="filter-pill" data-filter-pill="image" aria-pressed="false">Image Tools</button>
+              <button type="button" class="filter-pill" data-filter-pill="pdf" aria-pressed="false">PDF Tools</button>
+              <button type="button" class="filter-pill" data-filter-pill="exam" aria-pressed="false">Government Exam</button>
+              <button type="button" class="filter-pill" data-filter-pill="document" aria-pressed="false">Document Tools</button>
+            </div>
+            <p class="results-meta" data-results-count aria-live="polite">Showing 8 tools</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="catalog">
+      <div class="container">
+        <!-- Image Tools -->
+        <section id="image-tools" class="category-section" data-category-section aria-labelledby="heading-image-tools">
+          <div class="category-header">
+            <h2 id="heading-image-tools">Image Tools</h2>
+            <p class="category-subtitle">Resize dimensions and shrink file sizes cleanly in-browser.</p>
+          </div>
+
+          <div class="tools-grid">
+            <a
+              class="tool-card tool-card--interactive"
+              href="tools/photo-resizer.html"
+              data-tool-card
+              data-category="image"
+              data-keywords="photo resizer dimensions width height px cm mm aspect ratio crop jpg png"
+            >
+              <div>
+                <div class="tool-card-top">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                      <path d="M9 3v18"></path>
+                      <path d="M3 9h18"></path>
+                    </svg>
+                  </span>
+                  <span class="badge badge--ready">Ready</span>
+                </div>
+                <h3 class="tool-title">Photo Resizer</h3>
+                <p class="tool-desc">Change pixel dimensions, lock aspect ratios, and export crisp JPG, PNG, or WebP images.</p>
+              </div>
+              <div class="tool-footer">
+                <span class="tool-cta">Open tool &rarr;</span>
+              </div>
+            </a>
+
+            <a
+              class="tool-card tool-card--interactive"
+              href="tools/compress-image.html"
+              data-tool-card
+              data-category="image"
+              data-keywords="compress image reduce size kb mb jpg png webp quality optimizer"
+            >
+              <div>
+                <div class="tool-card-top">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="4 14 10 14 10 20"></polyline>
+                      <polyline points="20 10 14 10 14 4"></polyline>
+                      <line x1="14" y1="10" x2="21" y2="3"></line>
+                      <line x1="3" y1="21" x2="10" y2="14"></line>
+                    </svg>
+                  </span>
+                  <span class="badge badge--ready">Ready</span>
+                </div>
+                <h3 class="tool-title">Compress Image</h3>
+                <p class="tool-desc">Shrink image file sizes without visible quality loss using client-side compression.</p>
+              </div>
+              <div class="tool-footer">
+                <span class="tool-cta">Open tool &rarr;</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- PDF Tools -->
+        <section id="pdf-tools" class="category-section" data-category-section aria-labelledby="heading-pdf-tools">
+          <div class="category-header">
+            <h2 id="heading-pdf-tools">PDF Tools</h2>
+            <p class="category-subtitle">Create and combine PDF files locally without cloud uploads.</p>
+          </div>
+
+          <div class="tools-grid">
+            <a
+              class="tool-card tool-card--interactive"
+              href="tools/image-to-pdf.html"
+              data-tool-card
+              data-category="pdf"
+              data-keywords="image to pdf jpg png photos convert document page size a4"
+            >
+              <div>
+                <div class="tool-card-top">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <rect x="8" y="12" width="8" height="6" rx="1"></rect>
+                    </svg>
+                  </span>
+                  <span class="badge badge--ready">Ready</span>
+                </div>
+                <h3 class="tool-title">Image to PDF</h3>
+                <p class="tool-desc">Combine one or more JPG/PNG images into a clean, print-ready PDF document.</p>
+              </div>
+              <div class="tool-footer">
+                <span class="tool-cta">Open tool &rarr;</span>
+              </div>
+            </a>
+
+            <a
+              class="tool-card tool-card--interactive"
+              href="tools/merge-pdf.html"
+              data-tool-card
+              data-category="pdf"
+              data-keywords="merge pdf combine join reorder documents pages"
+            >
+              <div>
+                <div class="tool-card-top">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="8" y="2" width="12" height="15" rx="2"></rect>
+                      <path d="M4 7v12a2 2 0 0 0 2 2h10"></path>
+                    </svg>
+                  </span>
+                  <span class="badge badge--ready">Ready</span>
+                </div>
+                <h3 class="tool-title">Merge PDF</h3>
+                <p class="tool-desc">Reorder and combine multiple PDFs into a single file directly in browser memory.</p>
+              </div>
+              <div class="tool-footer">
+                <span class="tool-cta">Open tool &rarr;</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Government Exam Tools -->
+        <section id="exam-tools" class="category-section" data-category-section aria-labelledby="heading-exam-tools">
+          <div class="category-header">
+            <h2 id="heading-exam-tools">Government Exam Tools</h2>
+            <p class="category-subtitle">Hit strict portal requirements for KB size, dimensions, and signatures.</p>
+          </div>
+
+          <div class="tools-grid">
+            <a
+              class="tool-card tool-card--interactive"
+              href="tools/photo-resizer.html?preset=under-50kb"
+              data-tool-card
+              data-category="exam"
+              data-keywords="exact kb size compress 20kb 50kb 100kb 200kb ssc upsc ibps rrb neet jee portal"
+            >
+              <div>
+                <div class="tool-card-top">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="M12 7v5l3 3"></path>
+                    </svg>
+                  </span>
+                  <span class="badge badge--ready">Ready</span>
+                </div>
+                <h3 class="tool-title">Exact KB Size Prep</h3>
+                <p class="tool-desc">Target strict file size limits (e.g., under 50 KB or under 20 KB) required by exam portals.</p>
+              </div>
+              <div class="tool-footer">
+                <span class="tool-cta">Open tool &rarr;</span>
+              </div>
+            </a>
+
+            <a
+              class="tool-card tool-card--interactive"
+              href="tools/photo-resizer.html?preset=passport"
+              data-tool-card
+              data-category="exam"
+              data-keywords="passport photo signature prep crop dpi 3.5x4.5cm thumb impression admit card"
+            >
+              <div>
+                <div class="tool-card-top">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+                      <circle cx="12" cy="10" r="3"></circle>
+                      <path d="M8 17c1-2 7-2 8 0"></path>
+                    </svg>
+                  </span>
+                  <span class="badge badge--ready">Ready</span>
+                </div>
+                <h3 class="tool-title">Passport &amp; Signature Prep</h3>
+                <p class="tool-desc">Quick presets for passport photos, white-background signatures, and exact pixel dimensions.</p>
+              </div>
+              <div class="tool-footer">
+                <span class="tool-cta">Open tool &rarr;</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Document Tools -->
+        <section id="document-tools" class="category-section" data-category-section aria-labelledby="heading-document-tools">
+          <div class="category-header">
+            <h2 id="heading-document-tools">Document Tools</h2>
+            <p class="category-subtitle">Clean scans and convert everyday document image formats.</p>
+          </div>
+
+          <div class="tools-grid">
+            <article
+              class="tool-card tool-card--upcoming"
+              data-tool-card
+              data-category="document"
+              data-keywords="document scan enhancer clean contrast black and white grayscale shadow removal"
+            >
+              <div>
+                <div class="tool-card-top">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M4 7V4h3"></path>
+                      <path d="M20 7V4h-3"></path>
+                      <path d="M4 17v3h3"></path>
+                      <path d="M20 17v3h-3"></path>
+                      <line x1="7" y1="12" x2="17" y2="12"></line>
+                    </svg>
+                  </span>
+                  <span class="badge badge--soon">Coming Soon</span>
+                </div>
+                <h3 class="tool-title">Document Scan Enhancer</h3>
+                <p class="tool-desc">Boost text legibility, clean shadows, and apply crisp grayscale/B&amp;W filters to phone scans.</p>
+              </div>
+              <div class="tool-footer">
+                <span>Scheduled next</span>
+              </div>
+            </article>
+
+            <article
+              class="tool-card tool-card--upcoming"
+              data-tool-card
+              data-category="document"
+              data-keywords="heic webp png jpg converter format iphone photo"
+            >
+              <div>
+                <div class="tool-card-top">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="16 3 21 3 21 8"></polyline>
+                      <line x1="4" y1="20" x2="21" y2="3"></line>
+                      <polyline points="21 16 21 21 16 21"></polyline>
+                      <line x1="15" y1="15" x2="21" y2="21"></line>
+                    </svg>
+                  </span>
+                  <span class="badge badge--soon">Coming Soon</span>
+                </div>
+                <h3 class="tool-title">Format Converter (HEIC / WebP / PNG)</h3>
+                <p class="tool-desc">Convert iPhone HEIC, WebP, and PNG files into universal JPG or PNG formats locally.</p>
+              </div>
+              <div class="tool-footer">
+                <span>Scheduled next</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="empty-state" data-empty-state hidden aria-live="polite">
+          <h2>No matching tools found</h2>
+          <p>Try another keyword (such as "PDF", "KB", "passport", or "compress") or view all categories.</p>
+          <button type="button" class="btn btn-primary" data-reset-filters>Show all tools</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>DocPrep Studio</strong> — 100% client-side document &amp; image preparation.</p>
+      <p>All processing stays in browser memory. Zero uploads, zero tracking.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image to PDF — DocPrep Studio</title>
+  <meta name="description" content="Convert JPG, PNG, and WEBP images to PDF privately in your browser with reordering, A4 or Fit-to-Image sizing, zero uploads, and no watermarks.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M10 8h8l4 4v12H10z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/vendor/pdf-lib.min.js"></script>
+  <script defer src="image-to-pdf.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+          </svg>
+        </span>
+        <span>DocPrep Studio</span>
+      </a>
+
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-navigation">
+        <span>Menu</span>
+      </button>
+
+      <nav id="primary-navigation" class="site-nav" data-nav-menu aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">All Tools</a></li>
+          <li><a class="nav-link" href="photo-resizer.html">Photo Resizer</a></li>
+          <li><a class="nav-link" href="compress-image.html">Compress Image</a></li>
+          <li><a class="nav-link" href="image-to-pdf.html" aria-current="page">Image to PDF</a></li>
+          <li><a class="nav-link" href="merge-pdf.html">Merge PDF</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="tool-main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html#pdf-tools">PDF Tools</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Image to PDF</span>
+      </nav>
+
+      <section class="tool-shell">
+        <h1>Image to PDF</h1>
+        <p class="tool-shell-lead">Turn one or more JPG, PNG, or WEBP images into a multi-page PDF directly in your browser.</p>
+
+        <div class="privacy-banner" role="note">
+          <span>Browser memory only: images stay on your device, never upload, and export without watermarks.</span>
+        </div>
+
+        <label class="dropzone" data-pdf-dropzone>
+          <input
+            class="dropzone-input"
+            type="file"
+            accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+            multiple
+            aria-label="Select JPG, PNG, or WEBP images to convert to PDF"
+            data-file-input
+          >
+          <svg class="dropzone-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <p class="dropzone-title">Drop JPG, PNG, or WEBP images here or click to browse</p>
+          <p class="dropzone-hint">Select multiple images at once or add more in batches</p>
+        </label>
+
+        <div class="status-banner" data-status-banner hidden role="status" aria-live="polite"></div>
+
+        <section class="tool-options" aria-label="PDF page options">
+          <div class="options-grid">
+            <fieldset class="option-group">
+              <legend class="option-label">Page Size</legend>
+              <div class="segmented-group">
+                <div class="segmented-option">
+                  <input type="radio" id="page-size-a4" name="page-size" value="a4" checked>
+                  <label for="page-size-a4">
+                    <span>A4</span>
+                    <small>Standard document</small>
+                  </label>
+                </div>
+                <div class="segmented-option">
+                  <input type="radio" id="page-size-fit" name="page-size" value="fit">
+                  <label for="page-size-fit">
+                    <span>Fit to Image</span>
+                    <small>Exact image size</small>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="option-group">
+              <legend class="option-label">Page Margin</legend>
+              <div class="segmented-group">
+                <div class="segmented-option">
+                  <input type="radio" id="page-margin-none" name="page-margin" value="none" checked>
+                  <label for="page-margin-none">
+                    <span>None</span>
+                    <small>Edge-to-edge</small>
+                  </label>
+                </div>
+                <div class="segmented-option">
+                  <input type="radio" id="page-margin-small" name="page-margin" value="small">
+                  <label for="page-margin-small">
+                    <span>Small</span>
+                    <small>Clean border</small>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section class="image-queue" data-image-queue hidden aria-label="Selected images">
+          <div class="image-queue-header">
+            <h2 data-queue-count>Selected images (0)</h2>
+            <button type="button" class="btn btn-secondary" data-clear-queue>Clear all</button>
+          </div>
+          <ul class="image-queue-list" data-image-list></ul>
+        </section>
+
+        <div class="tool-actions">
+          <button type="button" class="btn btn-primary" data-generate-pdf>
+            Generate &amp; Download PDF
+          </button>
+          <p class="results-meta" data-batch-meta>Add images above to get started.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>DocPrep Studio</strong> — 100% client-side document &amp; image preparation.</p>
+      <p><a href="../index.html">Back to all tools</a></p>
+    </div>
+  </footer>
+</body>
+</html>

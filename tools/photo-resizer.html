@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo &amp; Signature KB Resizer — DocPrep Studio</title>
+  <meta name="description" content="Resize passport photos and signatures to exact pixel dimensions and under 50 KB or 20 KB privately in your browser with zero uploads.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M10 8h8l4 4v12H10z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/utils/kb-compressor.js"></script>
+  <script defer src="photo-resizer.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+          </svg>
+        </span>
+        <span>DocPrep Studio</span>
+      </a>
+
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-navigation">
+        <span>Menu</span>
+      </button>
+
+      <nav id="primary-navigation" class="site-nav" data-nav-menu aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">All Tools</a></li>
+          <li><a class="nav-link" href="photo-resizer.html" aria-current="page">Photo Resizer</a></li>
+          <li><a class="nav-link" href="compress-image.html">Compress Image</a></li>
+          <li><a class="nav-link" href="image-to-pdf.html">Image to PDF</a></li>
+          <li><a class="nav-link" href="merge-pdf.html">Merge PDF</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="tool-main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html#exam-tools">Exam &amp; Image Tools</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Photo &amp; Signature Resizer</span>
+      </nav>
+
+      <section class="tool-shell">
+        <h1>Government Exam &amp; Exact-KB Photo Resizer</h1>
+        <p class="tool-shell-lead">Resize photos and signatures to exact pixel dimensions and hit strict KB limits (e.g., under 50 KB or 20 KB) as JPG in your browser.</p>
+
+        <div class="privacy-banner" role="note">
+          <span>Browser memory only: photos and signatures stay on your device, never upload, and export without watermarks.</span>
+        </div>
+
+        <label class="dropzone" data-resizer-dropzone>
+          <input
+            class="dropzone-input"
+            type="file"
+            accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+            aria-label="Select a photo or signature image to resize"
+            data-file-input
+          >
+          <svg class="dropzone-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <p class="dropzone-title">Drop a photo or signature here or click to browse</p>
+          <p class="dropzone-hint">Supports JPG, PNG, and WEBP • Exports clean JPG</p>
+        </label>
+
+        <div class="status-banner" data-status-banner hidden role="status" aria-live="polite"></div>
+
+        <section class="tool-options presets-panel" aria-label="Exam presets and custom resize settings">
+          <div class="option-group">
+            <span class="option-label">Quick Exam Presets (click to populate, customize freely below)</span>
+            <div class="preset-grid" role="group" aria-label="Quick presets">
+              <button type="button" class="preset-btn" data-preset="passport">
+                <span>Passport Photo</span>
+                <small>413 &times; 531 px • &le; 50 KB</small>
+              </button>
+              <button type="button" class="preset-btn" data-preset="signature">
+                <span>Signature</span>
+                <small>300 &times; 120 px • &le; 20 KB</small>
+              </button>
+              <button type="button" class="preset-btn" data-preset="under-50kb">
+                <span>Under 50 KB</span>
+                <small>Keep ratio • &le; 50 KB</small>
+              </button>
+              <button type="button" class="preset-btn" data-preset="under-20kb">
+                <span>Under 20 KB</span>
+                <small>Keep ratio • &le; 20 KB</small>
+              </button>
+            </div>
+          </div>
+
+          <form class="resizer-form" data-resizer-form novalidate>
+            <div class="resizer-form-grid">
+              <div class="field-group">
+                <label class="field-label" for="width-input">Width (px)</label>
+                <input id="width-input" class="field-input" type="number" min="16" max="8000" step="1" placeholder="Auto" data-width-input>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="height-input">Height (px)</label>
+                <input id="height-input" class="field-input" type="number" min="16" max="8000" step="1" placeholder="Auto" data-height-input>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="target-kb-input">Max Size (KB)</label>
+                <input id="target-kb-input" class="field-input" type="number" min="5" max="10240" step="1" placeholder="e.g. 50" data-target-kb-input>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="fit-mode-select">Aspect Fit</label>
+                <select id="fit-mode-select" class="field-select" data-fit-mode-select>
+                  <option value="cover">Crop to Fill</option>
+                  <option value="contain">Fit with White Padding</option>
+                  <option value="stretch">Exact Stretch</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" checked data-aspect-lock>
+              <span>Lock original aspect ratio when editing width or height</span>
+            </label>
+
+            <div class="tool-actions">
+              <button type="submit" class="btn btn-secondary" data-apply-btn disabled>Update Preview</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="preview-compare" data-preview-compare hidden aria-label="Before and after preview">
+          <article class="preview-card">
+            <div class="preview-card-header">
+              <h2>Before (Original)</h2>
+              <span class="badge badge--soon" data-before-format>Source</span>
+            </div>
+            <div class="preview-frame">
+              <img class="preview-img" data-before-img alt="Original uploaded image preview">
+            </div>
+            <ul class="preview-stats">
+              <li class="stat-chip" data-before-kb>Size: —</li>
+              <li class="stat-chip" data-before-dims>Dimensions: —</li>
+            </ul>
+          </article>
+
+          <article class="preview-card">
+            <div class="preview-card-header">
+              <h2>After (JPG Output)</h2>
+              <span class="badge badge--ready" data-after-badge>Ready</span>
+            </div>
+            <div class="preview-frame">
+              <img class="preview-img" data-after-img alt="Resized JPG output preview">
+            </div>
+            <ul class="preview-stats">
+              <li class="stat-chip stat-chip--highlight" data-after-kb>Size: —</li>
+              <li class="stat-chip" data-after-dims>Dimensions: —</li>
+              <li class="stat-chip" data-after-quality>Quality: —</li>
+            </ul>
+          </article>
+        </section>
+
+        <div class="tool-actions" data-download-actions hidden>
+          <button type="button" class="btn btn-primary" data-download-btn>Download JPG</button>
+          <button type="button" class="btn btn-secondary" data-reset-btn>Clear &amp; Choose Another</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>DocPrep Studio</strong> — 100% client-side document &amp; image preparation.</p>
+      <p><a href="../index.html">Back to all tools</a></p>
+    </div>
+  </footer>
+</body>
+</html>
